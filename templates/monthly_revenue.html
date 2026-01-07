@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Chiffre d'Affaire Mensuel</h1>
+
+<table class="responsive-table">
+    <thead>
+        <tr>
+            <th>Mois</th>
+            {% if context == 'nasmedic' %}
+                <th>Chiffre d'Affaire farmalfa (€)</th>
+                <th>Chiffre d'Affaire opala (€)</th>
+            {% elif context == 'nasderm' %}
+                <th>Chiffre d'Affaire HRA (€)</th>
+                <th>Chiffre d'Affaire ramopharma (€)</th>
+            {% endif %}
+            <th>Total (€)</th>
+            <th>Détails</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for month, revenue1, revenue2, total in monthly_revenue %}
+        <tr>
+            <td>{{ month }}</td>
+            <td>{{ revenue1 | round(2) }}</td>
+            <td>{{ revenue2 | round(2) }}</td>
+            <td>{{ total | round(2) }}</td>
+            <td>
+                {% if context == 'nasmedic' %}
+                    <a href="{{ url_for('nasmedic_monthly_details', month=month) }}">Voir les détails</a>
+                {% elif context == 'nasderm' %}
+                    <a href="{{ url_for('nasderm_monthly_details', month=month) }}">Voir les détails</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

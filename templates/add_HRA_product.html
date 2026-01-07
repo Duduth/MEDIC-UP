@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un produit - HRA{% endblock %}
+{% block content %}
+<h1>Ajouter un nouveau produit - HRA</h1>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <div class="form-group">
+    {{ form.name.label }}
+    {{ form.name(class="form-control") }}
+  </div>
+  <div class="form-group">
+    {{ form.price.label }}
+    {{ form.price(class="form-control", step="0.01") }}
+  </div>
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

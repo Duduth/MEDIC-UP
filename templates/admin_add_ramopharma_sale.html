@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Saisir une vente - ramopharma{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Saisir une vente - ramopharma</h1>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group mb-3">
+            {{ form.product_id.label(class="form-label") }}
+            {{ form.product_id(class="form-select") }}
+            {% for error in form.product_id.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.entrepot.label(class="form-label") }}
+            {{ form.entrepot(class="form-select") }}
+            {% for error in form.entrepot.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.quantity.label(class="form-label") }}
+            {{ form.quantity(class="form-control") }}
+            {% for error in form.quantity.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.sale_date.label(class="form-label") }}
+            {{ form.sale_date(class="form-control") }}
+            {% for error in form.sale_date.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

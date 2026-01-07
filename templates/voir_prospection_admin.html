@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Détails Prospection - Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+            <h4>Fiche de Prospection</h4>
+            <a href="{{ url_for('admin_prospections') }}" class="btn btn-light btn-sm">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h5>Informations Commercial</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Nom:</strong> {{ commercial.username }}</p>
+                            <p><strong>Projet:</strong> {{ commercial.project }}</p>
+                            <p><strong>Zone:</strong> {{ commercial.zone or 'Non spécifiée' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h5>Détails Prospection</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Date:</strong> {{ prospection.date.strftime('%d/%m/%Y') }}</p>
+                            <p><strong>Client:</strong> {{ prospection.nom_client }}</p>
+                            <p><strong>Structure:</strong> {{ prospection.structure }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h5>Détails Complémentaires</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6>Spécialité</h6>
+                                <p>{{ prospection.specialite }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6>Téléphone</h6>
+                                <p>{{ prospection.telephone }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6>Profil du prospect</h6>
+                                <p>{{ prospection.profils_prospect or 'Non renseigné' }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6>Produits présentés</h6>
+                                <p>{{ prospection.produits_presentes or 'Non renseigné' }}</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6>Produits prescrits</h6>
+                                <p>{{ prospection.produits_prescrits or 'Non renseigné' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <a href="{{ url_for('export_prospections', commercial_id=prospection.commercial_id) }}" 
+               class="btn btn-success">
+                <i class="fas fa-file-export"></i> Exporter
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Mes Ventes{% endblock %}
+{% block content %}
+<h2>Mes ventes enregistrées</h2>
+
+{% if ventes_farmalfa %}
+    <h3>farmalfa</h3>
+    <ul>
+        {% for v in ventes_farmalfa %}
+            <li>{{ v.product.name }} - {{ v.quantity }} unités - {{ v.date.strftime('%d/%m/%Y') }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if ventes_farmalfa %}
+    <h3>3 Chênes Pharma</h3>
+    <ul>
+        {% for v in ventes_farmalfa %}
+            <li>{{ v.product.name }} - {{ v.quantity }} unités - {{ v.date.strftime('%d/%m/%Y') }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if ventes_HRA %}
+    <h3>HRA</h3>
+    <ul>
+        {% for v in ventes_HRA %}
+            <li>{{ v.product.name }} - {{ v.quantity }} unités - {{ v.date.strftime('%d/%m/%Y') }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if ventes_ramopharma %}
+    <h3>ramopharma</h3>
+    <ul>
+        {% for v in ventes_ramopharma %}
+            <li>{{ v.product.name }} - {{ v.quantity }} unités - {{ v.date.strftime('%d/%m/%Y') }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% endblock %}

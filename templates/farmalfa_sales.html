@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Ventes farmalfa</h1>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">  <!-- Jeton CSRF -->
+    
+    <div class="form-group">
+        <label for="sale_date">Date de saisie :</label>
+        <input type="date" id="sale_date" name="sale_date" required>
+    </div>
+
+    <table class="responsive-table">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Prix HT (€)</th>
+                <th>Quantité vendue</th>
+                <th>Stock DUOPHARM</th>
+                <th>Stock UBIPHARM</th>
+                <th>Stock LABOREX</th>
+                <th>Stock SODIPHARM</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>
+                    <input type="number" name="price_{{ product.id }}" value="{{ product.default_price }}" step="0.01" min="0">
+                </td>
+                <td>
+                    <input type="number" name="quantity_{{ product.id }}" min="0" value="0">
+                </td>
+                <td>
+                    <input type="number" name="stock_duopharm_{{ product.id }}" min="0" value="{{ product.stock_duopharm }}">
+                </td>
+                <td>
+                    <input type="number" name="stock_ubipharm_{{ product.id }}" min="0" value="{{ product.stock_ubipharm }}">
+                </td>
+                <td>
+                    <input type="number" name="stock_laborex_{{ product.id }}" min="0" value="{{ product.stock_laborex }}">
+                </td>
+                <td>
+                    <input type="number" name="stock_sodipharm_{{ product.id }}" min="0" value="{{ product.stock_sodipharm }}">
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="btn-submit">Enregistrer les ventes</button>
+</form>
+{% endblock %}
